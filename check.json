@@ -1,0 +1,25 @@
+{
+  "command": [
+    "dotnet",
+    "bin/Debug/net8.0/App.dll"
+  ],
+  "expected": {
+    "estimates": [
+      {
+        "name": "Compact",
+        "billableKg": 2.5,
+        "cost": 7
+      },
+      {
+        "name": "Tall",
+        "billableKg": 5,
+        "cost": 10.5
+      },
+      {
+        "name": "Wide",
+        "billableKg": 7,
+        "cost": 13.3
+      }
+    ]
+  }
+}

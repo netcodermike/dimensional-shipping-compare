@@ -1,0 +1,33 @@
+{
+  "actualKg": 2.2,
+  "volumeDivisor": 5000,
+  "stepKg": 0.5,
+  "basePrice": 3.5,
+  "pricePerKg": 1.4,
+  "boxes": [
+    {
+      "name": "Compact",
+      "cm": [
+        30,
+        20,
+        15
+      ]
+    },
+    {
+      "name": "Tall",
+      "cm": [
+        40,
+        30,
+        20
+      ]
+    },
+    {
+      "name": "Wide",
+      "cm": [
+        55,
+        35,
+        18
+      ]
+    }
+  ]
+}
