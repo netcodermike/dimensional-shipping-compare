@@ -20,3 +20,9 @@ Use cm and kg. Billable weight rounds up to the chosen step after taking the lar
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `potentialSavings`
+
+Difference between the highest and lowest rounded shipping estimates, zero for fewer than two boxes.
+
+Each JSON object must use unique field names, including nested records.

@@ -4,6 +4,7 @@ try
 {
     if (args.Length != 1) throw new ArgumentException("Pass one JSON input file");
     using var data = JsonDocument.Parse(File.ReadAllText(args[0]));
+    CheckFields(data.RootElement);
     Console.WriteLine(JsonSerializer.Serialize(Analyze(data.RootElement)));
     return 0;
 }
@@ -33,5 +34,23 @@ static object Analyze(JsonElement data)
         decimal cost = Math.Round(basePrice + billableKg * price, 2, MidpointRounding.AwayFromZero);
         return new {name, billableKg, cost};
     }).ToArray();
-    return new { estimates };
+    decimal potentialSavings = estimates.Any() ? estimates.Max(e => e.cost) - estimates.Min(e => e.cost) : 0;
+    return new { potentialSavings, estimates };
+}
+
+static void CheckFields(JsonElement node)
+{
+    if (node.ValueKind == JsonValueKind.Array)
+    {
+        foreach (var item in node.EnumerateArray()) CheckFields(item);
+    }
+    else if (node.ValueKind == JsonValueKind.Object)
+    {
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var field in node.EnumerateObject())
+        {
+            if (!keys.Add(field.Name)) throw new ArgumentException($"Duplicate field: {field.Name}");
+            CheckFields(field.Value);
+        }
+    }
 }
